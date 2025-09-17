@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import Header from "@/components/Header";
 import WaveAnimation from "@/components/WaveAnimation";
 import CreditCarousel from "@/components/CreditCarousel";
@@ -11,45 +12,82 @@ import SUSPSection from "@/components/SUSPSection";
 import FooterSection from "@/components/FooterSection";
 
 const Index = () => {
+  const [isWideScreen, setIsWideScreen] = useState(false);
+
+  useEffect(() => {
+    const checkScreenSize = () => {
+      setIsWideScreen(window.innerWidth >= 768);
+    };
+    
+    checkScreenSize();
+    window.addEventListener('resize', checkScreenSize);
+    
+    return () => window.removeEventListener('resize', checkScreenSize);
+  }, []);
   return (
     <div className="relative min-h-screen" style={{ backgroundColor: '#DDE5DB' }}>
       {/* Header */}
       <Header />
 
       {/* Hero Section with Wave Background */}
-      <section className="relative h-[120vh] flex flex-col items-center justify-center px-8 pt-16">
+      <section className="relative min-h-[100vh] sm:h-[120vh] flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8 pt-16 pb-8">
         {/* Animated Wave Background - Limited to hero section */}
         <div className="absolute inset-0 z-0">
           <WaveAnimation />
         </div>
         
         {/* Main Content */}
-        <div className="relative z-10 max-w-6xl mx-auto text-center">
+        <div className="relative z-10 max-w-6xl mx-auto text-center w-full">
           {/* Hero Title */}
-          <h1 className="mb-4 pareto-title-pine max-w-4xl mx-auto">
+          <h1 className="mb-4 pareto-title-pine max-w-4xl mx-auto px-2 sm:px-4 text-xl sm:text-2xl md:text-3xl lg:text-4xl">
             Radically transforming credit, on-chain
           </h1>
 
           {/* Subtitle */}
-          <p className="pareto-desc max-w-2xl mx-auto mb-12">
-            Building a private credit marketplace that connects institutional<br />
-            lenders and borrowers, offering scalable yield opportunities
+          <p className="pareto-desc max-w-2xl mx-auto mb-6 sm:mb-8 md:mb-12 px-2 sm:px-4 text-xs sm:text-sm" style={{ lineHeight: '1.5' }}>
+            Building a private credit marketplace that connects institutional<br className="hidden sm:block" />
+            <span className="sm:hidden"> </span>lenders and borrowers, offering scalable yield opportunities
           </p>
 
           {/* Credit Cards Carousel */}
-          <div className="mt-12">
+          <div className="mt-6 sm:mt-8 md:mt-12">
             <CreditCarousel />
           </div>
 
           {/* TVL and Credit Extended Cards */}
-          <div className="flex justify-center space-x-6 mt-16">
-            <div className="bg-card border rounded-2xl px-6 py-3 text-center shadow-lg max-w-112" style={{ borderColor: '#3BAC87' }}>
-              <p className="text-sm mb-1" style={{ color: '#3BAC87' }}>TVL</p>
-              <p className="text-2xl font-bold text-foreground">$97,622,646</p>
+          <div 
+            className="flex justify-center items-center gap-2 sm:gap-4 md:gap-6 mt-8 sm:mt-12 md:mt-16 px-2 sm:px-4" 
+            style={{ 
+              flexDirection: 'row',
+              flexWrap: 'nowrap',
+              minWidth: '280px' 
+            }}
+          >
+            <div 
+              className="border rounded px-3 sm:px-4 md:px-6 py-2 sm:py-3 text-center shadow-lg" 
+              style={{ 
+                borderColor: '#3BAC87',
+                backgroundColor: '#F5F7F4',
+                minWidth: '200px',
+                maxWidth: '280px',
+                flex: '1 1 auto'
+              }}
+            >
+              <p className="text-[10px] sm:text-xs mb-1" style={{ color: '#3BAC87' }}>TVL</p>
+              <p className="text-base sm:text-xl md:text-2xl text-foreground" style={{ fontFamily: 'GT-America-Mono-Regular' }}>$97,622,646</p>
             </div>
-            <div className="bg-card border rounded-2xl px-6 py-3 text-center shadow-lg max-w-112" style={{ borderColor: '#3BAC87' }}>
-              <p className="text-sm mb-1" style={{ color: '#3BAC87' }}>CREDIT EXTENDED</p>
-              <p className="text-2xl font-bold text-foreground">$654,129,404</p>
+            <div 
+              className="border rounded px-3 sm:px-4 md:px-6 py-2 sm:py-3 text-center shadow-lg" 
+              style={{ 
+                borderColor: '#3BAC87',
+                backgroundColor: '#F5F7F4',
+                minWidth: '200px',
+                maxWidth: '280px',
+                flex: '1 1 auto'
+              }}
+            >
+              <p className="text-[10px] sm:text-xs mb-1" style={{ color: '#3BAC87' }}>CREDIT EXTENDED</p>
+              <p className="text-base sm:text-xl md:text-2xl text-foreground" style={{ fontFamily: 'GT-America-Mono-Regular' }}>$654,129,404</p>
             </div>
           </div>
         </div>

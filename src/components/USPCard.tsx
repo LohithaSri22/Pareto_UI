@@ -25,7 +25,7 @@ const USPCard = ({ onTabChange, activeTab }: USPCardProps) => {
   const currentData = activeTab === 'USP' ? uspData : suspData;
 
   return (
-    <div className="bg-[#d7e4ea] rounded-2xl pt-12 pb-4 px-8 mx-auto" style={{ maxWidth: '56rem' }}>
+    <div className="bg-[#d7e4ea] rounded-2xl pt-12 pb-4 px-8 mx-auto border border-[#c4d4d8]" style={{ maxWidth: '56rem' }}>
       {/* Title and Tab Selector on same line */}
       <div className="flex justify-between items-start mb-6 -mt-4">
         <h3 

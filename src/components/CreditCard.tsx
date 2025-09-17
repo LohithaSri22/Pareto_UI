@@ -22,7 +22,7 @@ const CreditCard = ({
   logo 
 }: CreditCardProps) => {
   return (
-    <div className="w-64 h-64 rounded-2xl p-4 shadow-lg mx-auto backdrop-blur-sm border border-gray-200 flex flex-col" style={{ backgroundColor: '#F5F7F4' }}>
+    <div className="h-64 rounded-2xl p-4 shadow-lg mx-auto backdrop-blur-sm border border-gray-200 flex flex-col" style={{ backgroundColor: '#F5F7F4', width: '274px' }}>
       {/* Header */}
       <div className="flex items-center mb-4 pl-7 pr-2 py-2 rounded-t-2xl -m-4 mb-4" style={{ backgroundColor: '#E3E7E2' }}>
         <div className="w-8 h-8 rounded-full flex items-center justify-center mr-3 overflow-hidden">
@@ -33,7 +33,7 @@ const CreditCard = ({
           />
         </div>
         <div className="text-left">
-          <h3 className="pareto-title-pine text-base text-left">{company}</h3>
+          <h3 className="pareto-title-pine text-base text-left" style={{ fontFamily: 'GT-America-Mono-Regular', color: 'black' }}>{company}</h3>
           <p className="text-xs text-gray-500 text-left">{type}</p>
         </div>
       </div>
@@ -47,23 +47,29 @@ const CreditCard = ({
           </div>
 
         {/* Description */}
-        <p className="text-[11px] text-gray-500 leading-tight mb-4 text-justify flex-grow">
+        <p
+          className="text-[11px] text-gray-500 mb-4 flex-grow"
+          style={{
+            textAlign: 'left',
+            lineHeight: '1.6'
+          }}
+        >
           {description}
         </p>
 
         {/* Metrics */}
         <div className="grid grid-cols-3 gap-3 mt-auto">
           <div className="text-left">
-            <p className="text-xs text-gray-500 uppercase mb-0 text-left">TVL</p>
-            <p className="font-semibold text-sm text-foreground text-left">{tvl}</p>
+            <p className="text-xs text-gray-500 uppercase mb-0 text-left" style={{ fontFamily: "'GT-America-Mono-Regular', 'JetBrains Mono', monospace" }}>TVL</p>
+            <p className="text-base text-foreground text-left" style={{ fontFamily: 'GT-America-Mono-Regular' }}>{tvl}</p>
           </div>
           <div className="text-left">
-            <p className="text-xs text-gray-500 uppercase mb-0 text-left">Net APY</p>
-            <p className="font-semibold text-sm text-foreground text-left">{netApy}</p>
+            <p className="text-xs text-gray-500 mb-0 text-left" style={{ fontFamily: "'GT-America-Mono-Regular', 'JetBrains Mono', monospace" }}>Net APY</p>
+            <p className="text-base text-foreground text-left" style={{ fontFamily: 'GT-America-Mono-Regular' }}>{netApy}</p>
           </div>
           <div className="text-left">
-            <p className="text-xs text-gray-500 uppercase mb-0 text-left">Redemptions</p>
-            <p className="font-semibold text-sm text-foreground text-left">{redemptions}</p>
+            <p className="text-xs text-gray-500 mb-0 text-left" style={{ fontFamily: "'GT-America-Mono-Regular', 'JetBrains Mono', monospace" }}>Redemptions</p>
+            <p className="text-base text-foreground text-left" style={{ fontFamily: 'GT-America-Mono-Regular' }}>{redemptions}</p>
           </div>
         </div>
       </div>

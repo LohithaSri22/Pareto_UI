@@ -1,6 +1,6 @@
 const SUSPSection = () => {
   return (
-    <section className="pt-24 pb-4 px-4" style={{ backgroundColor: '#DDE5DB' }}>
+    <section className="pt-8 pb-4 px-4" style={{ backgroundColor: '#DDE5DB' }}>
       <div className="max-w-4xl mx-auto">
         {/* Empty section - content removed */}
       </div>

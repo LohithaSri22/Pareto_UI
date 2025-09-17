@@ -1,20 +1,20 @@
 const FooterSection = () => {
   return (
-    <footer className="bg-[#0F1B0F] text-white py-16 px-4">
+    <footer className="bg-[#0F1B0F] text-white py-12 sm:py-16 px-4">
       <div className="max-w-4xl mx-auto">
         {/* Main Footer Content */}
-        <div className="flex flex-col lg:flex-row gap-8 mb-12">
+        <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 mb-8 sm:mb-12">
           {/* Left Column - Newsletter & Social */}
           <div className="flex-1">
             {/* Logo */}
-            <div className="mb-8">
+            <div className="mb-6 sm:mb-8">
               <div className="flex items-center">
-                <div className="w-14 h-14 flex items-center justify-start -ml-2">
+                <div className="w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-start -ml-2">
                   <svg width="56" height="56" viewBox="0 0 28 27" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M13.175 15.4925C13.9773 17.5806 14.9601 20.0606 13.5259 21.7773C13.0896 22.2995 12.5101 22.7192 11.8173 22.9725C9.73175 23.7349 7.4084 22.7013 6.62794 20.6639C5.84748 18.6265 6.90546 16.3567 8.991 15.5942C9.02853 15.5805 9.06613 15.5674 9.1038 15.5548L10.2185 18.3967C10.1719 18.4061 10.1255 18.4191 10.0795 18.4359C9.60042 18.611 9.35738 19.1325 9.53667 19.6005C9.71596 20.0685 10.2497 20.306 10.7288 20.1308C11.2079 19.9557 11.4509 19.4343 11.2716 18.9662C11.2669 18.9539 11.2619 18.9417 11.2567 18.9296L9.40429 14.2049L9.39344 14.2102L9.23576 13.7864C7.8419 10.1225 9.74643 6.04581 13.4957 4.67511C17.2501 3.30251 21.4327 5.16319 22.8377 8.83106L22.9105 9.02095C24.2659 12.5595 22.5337 16.5138 18.9776 17.999C17.8092 18.4869 16.5486 18.722 15.2821 18.6904L14.0497 15.5619L15.0448 15.6407C15.9713 15.7142 16.9021 15.566 17.7568 15.2091C19.7867 14.3614 20.7754 12.1042 20.0017 10.0844L19.929 9.89447C19.1252 7.796 16.7322 6.73146 14.5842 7.51676C12.4362 8.30205 11.3465 10.6398 12.1503 12.7383L12.5258 13.7476L12.5234 13.7462L12.5901 13.9204L13.175 15.4925Z" fill="#DDE5DB"></path>
                   </svg>
                 </div>
-                <span className="text-2xl font-bold pareto-sans text-[#DDE5DB]">Pareto</span>
+                <span className="text-xl sm:text-2xl font-bold pareto-sans text-[#DDE5DB]">Pareto</span>
               </div>
             </div>
 
@@ -26,14 +26,14 @@ const FooterSection = () => {
                   <input
                     type="email"
                     placeholder="Email"
-                    className="w-80 bg-transparent border-b border-white/30 text-white/60 placeholder-white/60 focus:outline-none focus:border-[#72F4C9] py-1 px-0 text-sm"
+                    className="w-full sm:w-80 bg-transparent border-b border-white/30 text-white/60 placeholder-white/60 focus:outline-none focus:border-[#72F4C9] py-1 px-0 text-sm"
                   />
                 </div>
               </div>
             </div>
 
             {/* Social Media Icons */}
-            <div className="flex space-x-3 mt-16">
+            <div className="flex space-x-3 mt-12 sm:mt-16">
               {/* X (Twitter) */}
               <a href="#" className="w-10 h-10 border border-white/30 rounded-full flex items-center justify-center hover:border-[#72F4C9] transition-colors">
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -72,7 +72,7 @@ const FooterSection = () => {
           </div>
           
           {/* Right Side - Products and Resources */}
-          <div className="flex flex-col sm:flex-row gap-20 lg:gap-24">
+          <div className="flex flex-col sm:flex-row gap-12 sm:gap-16 lg:gap-20 xl:gap-24">
             {/* Products */}
             <div>
               <h3 className="text-xs font-medium mb-4 pareto-sans text-white/40">Products</h3>
@@ -94,7 +94,7 @@ const FooterSection = () => {
                 </li>
               </ul>
               {/* Terms of Service below Products */}
-              <div className="mt-12 pt-8">
+              <div className="mt-8 sm:mt-12 pt-6 sm:pt-8">
                 <a href="#" className="text-xs text-white/40 hover:text-[#72F4C9] transition-colors pareto-sans">
                   Terms of Service
                 </a>
@@ -127,7 +127,7 @@ const FooterSection = () => {
                 </li>
               </ul>
               {/* Privacy Policy below Resources */}
-              <div className="mt-4 pt-8">
+              <div className="mt-4 pt-6 sm:pt-8">
                 <a href="#" className="text-xs text-white/40 hover:text-[#72F4C9] transition-colors pareto-sans">
                   Privacy Policy
                 </a>
