@@ -1,0 +1,232 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Pareto Design System - Exact replica with provided colors and fonts */
+
+@font-face {
+  font-family: 'GT-America-Mono-Regular';
+  src: url('/fonts/GT-America-Mono-Regular-B99Lq1Et.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'GT-Sectra-Fine-Regular';
+  src: url('/fonts/GT-Sectra-Fine-Regular-DFBfX9Z1.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    /* Pareto Color Palette */
+    --color-muted-green: 153 26% 40%;
+    --color-darkest-green: 146 73% 8%;
+    --color-deep-forest: 146 76% 9%;
+    --color-pine: 149 50% 16%;
+    --color-pine-text: 149 50% 16%;
+    --color-button-mint: 162 76% 70%;
+    --color-emerald: 149 46% 20%;
+    --color-sage: 153 16% 55%;
+    --color-dusty-mint: 120 11% 76%;
+    --color-soft-mint: 120 17% 80%;
+    --color-mist: 120 24% 84%;
+    --color-fog: 100 20% 87%;
+    --color-bright-mint: 162 87% 70%;
+    --color-teal: 162 48% 46%;
+    --color-ice-blue: 203 33% 86%;
+    --color-porcelain: 80 11% 94%;
+    --color-pale-sage: 102 16% 86%;
+    --color-cloud: 103 11% 89%;
+    --color-dark-green: 149 29% 28%;
+    --color-form-text: 120 11% 76%;
+    --color-bg-bt: 144 11% 29%;
+    --color-contrast: 162 76% 48%;
+    --color-error: 359 74% 57%;
+    --color-nav-hover: 162 62% 42%;
+    --color-social-link: 153 16% 59%;
+
+    /* Design System Colors */
+    --background: var(--color-porcelain);
+    --foreground: var(--color-darkest-green);
+    --card: 0 0% 100%;
+    --card-foreground: var(--color-darkest-green);
+    --popover: 0 0% 100%;
+    --popover-foreground: var(--color-darkest-green);
+    --primary: var(--color-darkest-green);
+    --primary-foreground: var(--color-porcelain);
+    --secondary: var(--color-soft-mint);
+    --secondary-foreground: var(--color-darkest-green);
+    --muted: var(--color-mist);
+    --muted-foreground: var(--color-sage);
+    --accent: var(--color-bright-mint);
+    --accent-foreground: var(--color-darkest-green);
+    --destructive: var(--color-error);
+    --destructive-foreground: var(--color-porcelain);
+    --border: var(--color-cloud);
+    --input: var(--color-cloud);
+    --ring: var(--color-accent);
+    --radius: 1rem;
+
+    /* Typography System */
+    --font-main: 'GT-America-Mono-Regular', 'JetBrains Mono', monospace;
+    --font-sub: 'GT-Sectra-Fine-Regular', 'Crimson Text', serif;
+    --font-size-h1: 0.46rem;
+    --font-size-h2: 0.32rem;
+    --font-size-h3: 0.24rem;
+    --font-size-h4: 0.2rem;
+    --font-size-desc1: 0.16rem;
+    --font-size-desc2: 0.14rem;
+    --font-size-desc3: 0.13rem;
+    --font-size-desc4: 0.12rem;
+    --font-size-desc5: 0.1rem;
+    --font-size-nav: 0.12rem;
+    --line-height-h1: 0.46rem;
+    --line-height-h2: 0.32rem;
+    --line-height-h3: 0.24rem;
+    --line-height-h4: 0.2rem;
+    --line-height-desc1: 0.27rem;
+    --line-height-desc2: 0.27rem;
+    --line-height-desc3: 0.25rem;
+    --line-height-desc4: 0.2rem;
+    --line-height-desc5: 0.11rem;
+    --line-height-nav: 0.21rem;
+
+    /* Animation */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  body {
+    font-family: var(--font-main);
+    background: hsl(var(--background));
+    color: hsl(var(--foreground));
+    line-height: 1.5;
+  }
+
+  h1 {
+    font-family: var(--font-sub);
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    line-height: 1.1;
+    font-weight: 400;
+  }
+
+  h2, h3, h4, h5, h6 {
+    font-family: var(--font-main);
+  }
+
+  .pareto-nav {
+    font-size: 0.75rem;
+    line-height: var(--line-height-nav);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+
+  .pareto-desc {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: #6b7280;
+    padding: 0rem 0;
+  }
+
+  .pareto-button-pill {
+    border-radius: 2.5rem !important;
+    padding: 0.1rem 1.8rem !important;
+    font-size: 0.75rem !important;
+    line-height: 0.9 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.05em !important;
+    transition: var(--transition-smooth) !important;
+    background: #72F4C9 !important;
+    color: #000000 !important;
+    border: none !important;
+    font-weight: 500 !important;
+    height: 1.8rem !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .pareto-button-pill:hover {
+    background: #5AE5B5 !important;
+    transform: translateY(-1px);
+  }
+
+  .pareto-header {
+    background: #EFF1EE;
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 2.5rem;
+    max-width: 70%;
+    margin: 0 auto;
+    padding: 0.5rem 2rem;
+  }
+
+  .pareto-title-pine {
+    color: #254839;
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    line-height: 1;
+  }
+
+  /* Pareto Font Classes */
+  .pareto-serif {
+    font-family: 'GT-Sectra-Fine-Regular', serif;
+    font-weight: 400;
+  }
+
+  .pareto-sans {
+    font-family: 'GT-America-Mono-Regular', monospace;
+    font-weight: 400;
+  }
+
+  .pareto-sans-bold {
+    font-family: 'GT-America-Mono-Regular', monospace;
+    font-weight: 700;
+  }
+
+  /* Wave animation */
+  .wave-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 120vh;
+    z-index: 0;
+    background-color: transparent;
+  }
+
+  .wave-animation {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    opacity: 1;
+    background-color: transparent;
+  }
+
+  @keyframes waveFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply text-foreground;
+    background-color: #DDE5DB;
+  }
+
+  html {
+    background-color: #DDE5DB;
+  }
+
+  #root {
+    background-color: #DDE5DB;
+  }
+}

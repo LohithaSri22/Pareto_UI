@@ -1,0 +1,307 @@
+import { useEffect, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+ 
+const ScrollSections = () => {
+  const steps = [
+    {
+      number: "1.",
+      title: "Choose Credit Vault",
+      description:
+        "Each market is uniquely structured based on borrower profiles, supported assets, blockchain networks, and loan terms.",
+    },
+    {
+      number: "2.",
+      title: "Complete KYC",
+      description:
+        "Access eligibility is verified through zk-proofed KYC, ensuring institutional compliance and privacy.",
+    },
+    {
+      number: "3.",
+      title: "Execute Loan Agreement",
+      description:
+        "Formalize credit terms by signing a legally binding agreement that outlines borrower obligations and lender rights.",
+    },
+    {
+      number: "4.",
+      title: "Deploy Assets",
+      description:
+        "Allocate assets to credit vaults, receive interest-bearing credit tokens in return, and use them across DeFi.",
+    },
+  ];
+  const browserSteps = [
+    {
+      number: "1.",
+      title: "Get Onboarded",
+      description:
+        "Prospective borrowers undergo a due diligence process before gaining access to a credit vault.",
+    },
+    {
+      number: "2.",
+      title: "Configure Vault",
+      description:
+        "Borrowers set key parameters like loan duration, interest rate model, early exit terms, tranche structure, preferred KYC processes, and utilize an available legal framework.",
+    },
+    {
+      number: "3.",
+      title: "Receive Funds",
+      description:
+        "Once a loan cycle commences, borrowers receive funds directly into their designated wallet.",
+    },
+    {
+      number: "4.",
+      title: "Distribute Interest",
+      description:
+        "Credit Vaults automate accounting. Borrowers must pay interest at the end of each cycle; unclaimed interest returns to the lending pool.",
+    },
+  ];
+ 
+  const curateSteps = [
+    {
+      number: "1.",
+      title: "Get Onboarded",
+      description: "Curators undergo a comprehensive due diligence process before being authorized to manage a Credit Vault."
+    },
+    {
+      number: "2.",
+      title: "Configure Vault",
+      description: "Curators can set vault fees and earn from their curatorship."
+    },
+    {
+      number: "3.",
+      title: "Access Curator App",
+      description: "Curators have access to a dedicated application that provides real-time visibility into fund inflows and outflows."
+    },
+    {
+      number: "4.",
+      title: "Oversee Vault Performance",
+      description: "Curators oversee the generation and distribution of reports on vault performance and risk exposures."
+    }
+  ];
+ 
+  const [activeSection, setActiveSection] = useState("lend");
+ 
+  // ✅ Shared size & layout for all left cards
+  const leftCardBase =
+    "rounded-2xl p-8 w-full max-w-[560px] h-[560px] flex flex-col";
+ 
+  useEffect(() => {
+    const sections = ["lend", "borrow", "curate"];
+    const observers: IntersectionObserver[] = [];
+    let currentIndex = -1;
+ 
+    sections.forEach((id, index) => {
+      const el = document.getElementById(id);
+      if (el) {
+        const observer = new IntersectionObserver(
+          ([entry]) => {
+            if (entry.isIntersecting) {
+              currentIndex = index;
+              setActiveSection(id);
+            } else if (entry.isIntersecting === false) {
+              setActiveSection(sections[Math.max(0, currentIndex - 1)]);
+              currentIndex = index - 1;
+            }
+          },
+          { rootMargin: "0px 0px -50% 0px", threshold: 0 }
+        );
+ 
+        observer.observe(el);
+        observers.push(observer);
+      }
+    });
+ 
+    return () => {
+      observers.forEach((obs) => obs.disconnect());
+    };
+  }, []);
+ 
+  return (
+    <div className="sticky" style={{ backgroundColor: '#DDE5DB' }}>
+      {/* === Lend Section === */}
+      <div id="lend" className="h-screen sticky top-0">
+        <section className="h-full flex items-center px-4">
+          <div className="max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            {/* Left Card (uniform size) */}
+            <div className={`${leftCardBase} bg-[#d7e4ea]`}>
+              <h3 className="text-3xl md:text-4xl pareto-serif text-[#254839] mb-6">
+                Lend
+              </h3>
+              <p className="text-[#254839] pareto-sans mb-8 leading-relaxed text-sm">
+                Expand your fixed-income portfolio with structured yield strategies tailored to diverse risk profiles. Self-onboard seamlessly via privacy-preserving, compliant KYC, so you can focus on optimizing returns.
+              </p>
+ 
+              <div className="flex justify-center mb-8">
+                <img
+                  src="https://pareto.credit/assets/lend-DDO0RjU-.svg"
+                  alt="Lend"
+                  className="w-48 h-48"
+                />
+              </div>
+ 
+              {/* Push actions to bottom for consistent layout */}
+              <div className="mt-auto flex gap-4">
+                <button className="bg-transparent border border-[#254839] text-[#254839] px-6 py-2 rounded-lg pareto-sans hover:bg-[#254839]/10 transition-colors">
+                  ENTER APP
+                </button>
+                <button className="bg-transparent border border-[#254839] text-[#254839] px-6 py-2 rounded-lg pareto-sans hover:bg-[#254839]/10 transition-colors">
+                  CONTACT US
+                </button>
+              </div>
+            </div>
+ 
+            {/* Right Content (unchanged) */}
+            <div className="relative">
+              <AnimatePresence mode="wait">
+                {activeSection === "lend" && (
+                  <motion.div
+                    key="lend-steps"
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -20 }}
+                    transition={{ duration: 0.4 }}
+                    className="grid grid-cols-1 md:grid-cols-2 gap-8"
+                  >
+                    {steps.map((step, index) => (
+                      <div key={index} className="space-y-2">
+                        <h4 className="text-lg pareto-serif text-[#254839]">
+                          {step.number} {step.title}
+                        </h4>
+                        <p className="text-gray-600 pareto-sans text-xs leading-relaxed">
+                          {step.description}
+                        </p>
+                      </div>
+                    ))}
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          </div>
+        </section>
+      </div>
+ 
+      {/* === Borrow Section === */}
+      <div id="borrow" className="sticky top-0 h-screen">
+        <section className="h-full flex items-center px-4">
+          <div className="max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            {/* Left Card (uniform size) */}
+            <div className={`${leftCardBase} bg-[#dcdfe7]`}>
+              <h3 className="text-3xl md:text-4xl pareto-serif text-[#254839] mb-6">
+                Borrow
+              </h3>
+              <p className="text-[#254839] pareto-sans mb-8 leading-relaxed text-sm">
+                Streamline the creation and securitization of your credit – interest rates, lockup periods, withdrawal cycles, reserve ratios, risk-adjusted tranches: construct the credit line that works best for you.
+              </p>
+ 
+              <div className="flex justify-center mb-8">
+                <img
+                  src="https://pareto.credit/assets/borrow-DDWUC14N.svg"
+                  alt="Borrow"
+                  className="w-48 h-48"
+                />
+              </div>
+ 
+              <div className="mt-auto flex gap-4">
+                <button className="bg-transparent border border-[#254839] text-[#254839] px-6 py-2 rounded-lg pareto-sans hover:bg-[#254839]/10 transition-colors">
+                  ENTER APP
+                </button>
+                <button className="bg-transparent border border-[#254839] text-[#254839] px-6 py-2 rounded-lg pareto-sans hover:bg-[#254839]/10 transition-colors">
+                  CONTACT US
+                </button>
+              </div>
+            </div>
+ 
+            {/* Right Content (unchanged) */}
+            <div className="relative">
+              <AnimatePresence mode="wait">
+                {activeSection === "borrow" && (
+                  <motion.div
+                    key="borrow-steps"
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -20 }}
+                    transition={{ duration: 0.4 }}
+                    className="grid grid-cols-1 md:grid-cols-2 gap-8"
+                  >
+                    {browserSteps.map((step, index) => (
+                      <div key={index} className="space-y-2">
+                        <h4 className="text-lg pareto-serif text-[#254839]">
+                          {step.number} {step.title}
+                        </h4>
+                        <p className="text-gray-600 pareto-sans text-xs leading-relaxed">
+                          {step.description}
+                        </p>
+                      </div>
+                    ))}
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          </div>
+        </section>
+      </div>
+ 
+      {/* === Curate Section === */}
+      <div id="curate" className="sticky top-0 h-screen">
+        <section className="h-full flex items-center px-4">
+          <div className="max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            {/* Left Card (uniform size) */}
+            <div className={`${leftCardBase} bg-[#d0ded4]`}>
+              <h3 className="text-3xl md:text-4xl pareto-serif text-[#254839] mb-6">
+                Curate
+              </h3>
+              <p className="text-[#254839] pareto-sans mb-8 leading-relaxed text-sm">
+                Leverage your underwriting expertise on-chain to enhance capital efficiency, mitigate counterparty risk, and elevate market transparency with institutional-grade credit structuring.
+              </p>
+ 
+              <div className="flex justify-center mb-8">
+                <img
+                  src="https://pareto.credit/assets/curate-s9fOdv1L.svg"
+                  alt="Curate"
+                  className="w-48 h-48"
+                />
+              </div>
+ 
+              <div className="mt-auto flex gap-4">
+                <button className="bg-transparent border border-[#254839] text-[#254839] px-6 py-2 rounded-lg pareto-sans hover:bg-[#254839]/10 transition-colors">
+                  ENTER APP
+                </button>
+                <button className="bg-transparent border border-[#254839] text-[#254839] px-6 py-2 rounded-lg pareto-sans hover:bg-[#254839]/10 transition-colors">
+                  CONTACT US
+                </button>
+              </div>
+            </div>
+ 
+            {/* Right Content (unchanged) */}
+            <div className="relative">
+              <AnimatePresence mode="wait">
+                {activeSection === "curate" && (
+                  <motion.div
+                    key="curate-steps"
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -20 }}
+                    transition={{ duration: 0.4 }}
+                    className="grid grid-cols-1 md:grid-cols-2 gap-8"
+                  >
+                    {curateSteps.map((step, index) => (
+                      <div key={index} className="space-y-2">
+                        <h4 className="text-lg pareto-serif text-[#254839]">
+                          {step.number} {step.title}
+                        </h4>
+                        <p className="text-gray-600 pareto-sans text-xs leading-relaxed">
+                          {step.description}
+                        </p>
+                      </div>
+                    ))}
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  );
+};
+ 
+export default ScrollSections;
