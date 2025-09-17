@@ -159,21 +159,28 @@
     backdrop-filter: blur(15px);
     border: 1px solid rgba(255, 255, 255, 0.15);
     border-radius: 2.5rem;
-    max-width: 95%;
+    max-width: 98%; /* Extra small phones */
     margin: 0 auto;
-    padding: 0.5rem 1rem;
+    padding: 0.4rem 0.8rem; /* Extra small phones */
+  }
+
+  @media (min-width: 375px) {
+    .pareto-header {
+      max-width: 95%; /* Small phones */
+      padding: 0.5rem 1rem;
+    }
   }
 
   @media (min-width: 640px) {
     .pareto-header {
-      max-width: 85%;
+      max-width: 85%; /* Tablets */
       padding: 0.5rem 1.5rem;
     }
   }
 
   @media (min-width: 1024px) {
     .pareto-header {
-      max-width: 70%;
+      max-width: 70%; /* Desktop */
       padding: 0.5rem 2rem;
     }
   }

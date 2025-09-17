@@ -83,7 +83,7 @@ const ScrollSections = () => {
 
   // ✅ Shared size & layout for all left cards - responsive
   const leftCardBase =
-    "rounded-2xl p-4 sm:p-6 lg:p-8 w-full max-w-[560px] h-auto sm:h-[480px] lg:h-[560px] flex flex-col";
+    "rounded-2xl p-3 sm:p-4 md:p-6 lg:p-8 w-full max-w-[560px] h-auto sm:h-[480px] lg:h-[560px] flex flex-col";
 
   // Check if screen is desktop size (lg and above)
   useEffect(() => {
@@ -137,14 +137,14 @@ const ScrollSections = () => {
     <div className={isDesktop ? "sticky" : ""} style={{ backgroundColor: '#DDE5DB' }}>
       {/* === Lend Section === */}
       <div id="lend" className={isDesktop ? "h-screen sticky top-0" : "py-24"}>
-        <section className={isDesktop ? "h-full flex items-center px-4" : "px-4"}>
-          <div className="max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+        <section className={isDesktop ? "h-full flex items-center px-2 sm:px-4" : "px-2 sm:px-4"}>
+          <div className="max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 md:gap-8 lg:gap-12 items-center">
             {/* Left Card (uniform size) */}
             <div className={`${leftCardBase} bg-[#d7e4ea] border border-[#c4d4d8]`}>
-              <h3 className="text-3xl md:text-4xl pareto-serif text-[#254839] mb-6">
+              <h3 className="text-2xl sm:text-3xl md:text-4xl pareto-serif text-[#254839] mb-4 sm:mb-6">
                 Lend
               </h3>
-              <p className="text-[#254839] pareto-sans mb-8 leading-relaxed text-sm">
+              <p className="text-[#254839] pareto-sans mb-6 sm:mb-8 leading-relaxed text-xs sm:text-sm">
                 Expand your fixed-income portfolio with structured yield strategies tailored to diverse risk profiles. Self-onboard seamlessly via privacy-preserving, compliant KYC, so you can focus on optimizing returns.
               </p>
  
@@ -152,16 +152,16 @@ const ScrollSections = () => {
                 <img
                   src="https://pareto.credit/assets/lend-DDO0RjU-.svg"
                   alt="Lend"
-                  className="w-48 h-48"
+                  className="w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48"
                 />
               </div>
  
               {/* Push actions to bottom for consistent layout */}
-              <div className="mt-auto flex gap-4">
-                <button className="bg-transparent border border-[#254839] text-[#254839] px-6 py-2 rounded-lg pareto-sans hover:bg-[#254839]/10 transition-colors">
+              <div className="mt-auto flex gap-2 sm:gap-4">
+                <button className="bg-transparent border border-[#254839] text-[#254839] px-3 sm:px-4 md:px-6 py-1.5 sm:py-2 rounded-lg pareto-sans hover:bg-[#254839]/10 transition-colors text-xs sm:text-sm">
                   ENTER APP
                 </button>
-                <button className="bg-transparent border border-[#254839] text-[#254839] px-6 py-2 rounded-lg pareto-sans hover:bg-[#254839]/10 transition-colors">
+                <button className="bg-transparent border border-[#254839] text-[#254839] px-3 sm:px-4 md:px-6 py-1.5 sm:py-2 rounded-lg pareto-sans hover:bg-[#254839]/10 transition-colors text-xs sm:text-sm">
                   CONTACT US
                 </button>
               </div>
@@ -178,14 +178,14 @@ const ScrollSections = () => {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -20 }}
                       transition={{ duration: 0.4 }}
-                      className="grid grid-cols-1 md:grid-cols-2 gap-8"
+                      className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 md:gap-8"
                     >
                       {steps.map((step, index) => (
                         <div key={index} className="space-y-2">
-                          <h4 className="text-lg pareto-serif text-[#254839]">
+                          <h4 className="text-base sm:text-lg pareto-serif text-[#254839]">
                             {step.number} {step.title}
                           </h4>
-                          <p className="text-gray-600 pareto-sans text-xs leading-relaxed">
+                          <p className="text-gray-600 pareto-sans text-[10px] sm:text-xs leading-relaxed">
                             {step.description}
                           </p>
                         </div>
@@ -194,7 +194,7 @@ const ScrollSections = () => {
                   )}
                 </AnimatePresence>
               ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 md:gap-8">
                   {steps.map((step, index) => (
                     <div key={index} className="space-y-2">
                       <h4 className="text-lg pareto-serif text-[#254839]">
@@ -214,14 +214,14 @@ const ScrollSections = () => {
  
       {/* === Borrow Section === */}
       <div id="borrow" className={isDesktop ? "sticky top-0 h-screen" : "py-24"}>
-        <section className={isDesktop ? "h-full flex items-center px-4" : "px-4"}>
-          <div className="max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+        <section className={isDesktop ? "h-full flex items-center px-2 sm:px-4" : "px-2 sm:px-4"}>
+          <div className="max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 md:gap-8 lg:gap-12 items-center">
             {/* Left Card (uniform size) */}
             <div className={`${leftCardBase} bg-[#dcdfe7] border border-[#c4d4d8]`}>
-              <h3 className="text-3xl md:text-4xl pareto-serif text-[#254839] mb-6">
+              <h3 className="text-2xl sm:text-3xl md:text-4xl pareto-serif text-[#254839] mb-4 sm:mb-6">
                 Borrow
               </h3>
-              <p className="text-[#254839] pareto-sans mb-8 leading-relaxed text-sm">
+              <p className="text-[#254839] pareto-sans mb-6 sm:mb-8 leading-relaxed text-xs sm:text-sm">
                 Streamline the creation and securitization of your credit – interest rates, lockup periods, withdrawal cycles, reserve ratios, risk-adjusted tranches: construct the credit line that works best for you.
               </p>
 
@@ -229,12 +229,12 @@ const ScrollSections = () => {
                 <img
                   src="https://pareto.credit/assets/borrow-DDWUC14N.svg"
                   alt="Borrow"
-                  className="w-48 h-48"
+                  className="w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48"
                 />
               </div>
 
               <div className="mt-auto flex justify-center">
-                <button className="bg-transparent border border-[#254839] text-[#254839] px-6 py-2 rounded-lg pareto-sans hover:bg-[#254839]/10 transition-colors">
+                <button className="bg-transparent border border-[#254839] text-[#254839] px-3 sm:px-4 md:px-6 py-1.5 sm:py-2 rounded-lg pareto-sans hover:bg-[#254839]/10 transition-colors text-xs sm:text-sm">
                   CONTACT US
                 </button>
               </div>
@@ -251,14 +251,14 @@ const ScrollSections = () => {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -20 }}
                       transition={{ duration: 0.4 }}
-                      className="grid grid-cols-1 md:grid-cols-2 gap-8"
+                      className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 md:gap-8"
                     >
                       {browserSteps.map((step, index) => (
                         <div key={index} className="space-y-2">
-                          <h4 className="text-lg pareto-serif text-[#254839]">
+                          <h4 className="text-base sm:text-lg pareto-serif text-[#254839]">
                             {step.number} {step.title}
                           </h4>
-                          <p className="text-gray-600 pareto-sans text-xs leading-relaxed">
+                          <p className="text-gray-600 pareto-sans text-[10px] sm:text-xs leading-relaxed">
                             {step.description}
                           </p>
                         </div>
@@ -267,7 +267,7 @@ const ScrollSections = () => {
                   )}
                 </AnimatePresence>
               ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 md:gap-8">
                   {browserSteps.map((step, index) => (
                     <div key={index} className="space-y-2">
                       <h4 className="text-lg pareto-serif text-[#254839]">
@@ -287,14 +287,14 @@ const ScrollSections = () => {
  
       {/* === Curate Section === */}
       <div id="curate" className={isDesktop ? "sticky top-0 h-screen" : "py-24"}>
-        <section className={isDesktop ? "h-full flex items-center px-4" : "px-4"}>
-          <div className="max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+        <section className={isDesktop ? "h-full flex items-center px-2 sm:px-4" : "px-2 sm:px-4"}>
+          <div className="max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 md:gap-8 lg:gap-12 items-center">
             {/* Left Card (uniform size) */}
             <div className={`${leftCardBase} bg-[#d0ded4] border border-[#c4d4d8]`}>
-              <h3 className="text-3xl md:text-4xl pareto-serif text-[#254839] mb-6">
+              <h3 className="text-2xl sm:text-3xl md:text-4xl pareto-serif text-[#254839] mb-4 sm:mb-6">
                 Curate
               </h3>
-              <p className="text-[#254839] pareto-sans mb-8 leading-relaxed text-sm">
+              <p className="text-[#254839] pareto-sans mb-6 sm:mb-8 leading-relaxed text-xs sm:text-sm">
                 Leverage your underwriting expertise on-chain to enhance capital efficiency, mitigate counterparty risk, and elevate market transparency with institutional-grade credit structuring.
               </p>
 
@@ -302,12 +302,12 @@ const ScrollSections = () => {
                 <img
                   src="https://pareto.credit/assets/curate-s9fOdv1L.svg"
                   alt="Curate"
-                  className="w-48 h-48"
+                  className="w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48"
                 />
               </div>
 
               <div className="mt-auto flex justify-center">
-                <button className="bg-transparent border border-[#254839] text-[#254839] px-6 py-2 rounded-lg pareto-sans hover:bg-[#254839]/10 transition-colors">
+                <button className="bg-transparent border border-[#254839] text-[#254839] px-3 sm:px-4 md:px-6 py-1.5 sm:py-2 rounded-lg pareto-sans hover:bg-[#254839]/10 transition-colors text-xs sm:text-sm">
                   CONTACT US
                 </button>
               </div>
@@ -324,14 +324,14 @@ const ScrollSections = () => {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -20 }}
                       transition={{ duration: 0.4 }}
-                      className="grid grid-cols-1 md:grid-cols-2 gap-8"
+                      className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 md:gap-8"
                     >
                       {curateSteps.map((step, index) => (
                         <div key={index} className="space-y-2">
-                          <h4 className="text-lg pareto-serif text-[#254839]">
+                          <h4 className="text-base sm:text-lg pareto-serif text-[#254839]">
                             {step.number} {step.title}
                           </h4>
-                          <p className="text-gray-600 pareto-sans text-xs leading-relaxed">
+                          <p className="text-gray-600 pareto-sans text-[10px] sm:text-xs leading-relaxed">
                             {step.description}
                           </p>
                         </div>
@@ -340,7 +340,7 @@ const ScrollSections = () => {
                   )}
                 </AnimatePresence>
               ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 md:gap-8">
                   {curateSteps.map((step, index) => (
                     <div key={index} className="space-y-2">
                       <h4 className="text-lg pareto-serif text-[#254839]">
